@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10141c">
+  <meta name="theme-color" content="#000e4a">
   <meta name="robots" content="noindex, nofollow">
-  <title>Centre DGSE · Accès restreint</title>
+  <title>DGSX Center · Accès restreint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,45 +15,47 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="classif">CONFIDENTIEL DGSE · GOUVERNEMENT FRANÇAIS</div>
+  <div class="classif">CONFIDENTIEL DGSX · EXERCICE FICTIF</div>
   <div id="toast" class="toast" role="status"></div>
 
   <main id="auth-screen" class="auth-screen">
-    <section class="auth-card">
-      <img class="brand-mark" src="marianne.webp" alt="Emblème">
-      <p class="eyebrow">ESPACE DE TRAVAIL COLLABORATIF DE LA DGSE</p>
-      <h1>DGSE<span>Center</span></h1>
-      <p class="muted auth-intro">Connecte-toi pour accéder à ton espace de gestion. Protocoles et identifiants agents uniquement.</p>
-      <p class="terminal-info">
-        &gt; Nœud : PARIS-07<br>
-        &gt; Liaison chiffrée : ACTIVE<br>
-        &gt; Niveau d'alerte : ORANGE<br>
-        &gt; Journalisation des accès : ACTIVÉE
-      </p>
+    <aside class="gx-hero">
+      <div class="gx-plaque"><img src="marianne.webp" alt="Marianne"></div>
+      <p class="gx-kicker">DIRECTION FICTIVE DU RENSEIGNEMENT</p>
+      <h2>DGSX</h2>
+      <p class="gx-lead">Portail sécurisé des agents habilités</p>
+      <ul class="gx-status">
+        <li><span>Liaison chiffrée</span><b>ACTIVE</b></li>
+        <li><span>Niveau d'alerte</span><b class="gx-orange">ORANGE</b></li>
+        <li><span>Nœud</span><b>PARIS-07</b></li>
+      </ul>
+    </aside>
 
-      <form id="login-form" class="form-stack">
-        <label>Identifiant agent
+    <div class="gx-panel">
+      <section class="gx-card">
+        <p class="gx-tag">ACCÈS RESTREINT</p>
+        <h1>Authentification</h1>
+        <p class="gx-intro">Identifiez-vous avec les accès remis par l'officier de garde.</p>
+        <form id="login-form">
+          <label for="email">Identifiant agent</label>
           <input id="email" type="email" autocomplete="off" placeholder="nom.p@dgsx.jeu" required>
-        </label>
-        <label>Code d'accès
-          <input id="password" type="password" autocomplete="off" placeholder="Ton code d'accès" required>
-        </label>
-        <button class="btn btn-primary" type="submit">S'authentifier <span>→</span></button>
-      </form>
-      <div class="auth-separator"><span>OU</span></div>
-      <button id="discord-login" class="btn btn-discord" type="button">
-        <span class="discord-symbol">◈</span> Canal sécurisé (Discord)
-      </button>
-      <p class="auth-footnote">Les comptes sont créés par l'officier de garde. L'accès à cet outil est strictement réservé aux membres de la DGSE. Si vous êtes parvenu sur cette page par erreur, merci de quitter le site immédiatement.</p>
-      <p id="auth-error" class="error-text" aria-live="polite"></p>
-    </section>
-    <p class="auth-legal">Centre National Gouvernemental Français</p>
+          <label for="password">Code d'accès</label>
+          <input id="password" type="password" autocomplete="off" placeholder="Code de mission" required>
+          <button class="gx-btn" type="submit">S'authentifier →</button>
+        </form>
+        <div class="gx-sep">ou</div>
+        <button id="discord-login" class="gx-btn gx-alt" type="button">Canal sécurisé Discord</button>
+        <p id="auth-error" class="error-text" aria-live="polite"></p>
+        <p class="gx-warn"><b>Avertissement.</b> Accès réservé aux membres de la DGSX. Toute connexion est journalisée. Si vous êtes ici par erreur, quittez immédiatement cette page.</p>
+      </section>
+      <p class="gx-legal">Jeu d'évasion entre amis. Site fictif, sans aucun lien avec l'État français. N'utilisez aucun mot de passe personnel.</p>
+    </div>
   </main>
 
   <div id="app-screen" class="app-shell hidden">
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="Accueil">
-        <img class="brand-mark small" src="marianne.webp" alt="">
+        <img class="brand-mark small" src="marianne.webp" alt="Marianne">
         <span>DGSX<span>Center</span></span>
       </a>
       <div class="workspace-label">RÉSEAU INTERNE DGSX</div>
@@ -117,7 +119,7 @@
 
   <dialog id="case-dialog" class="modal">
     <form id="case-form" class="modal-card">
-      <div class="modal-heading"><div><p class="eyebrow">DGSE · GESTION DE DOSSIER</p><h3 id="case-dialog-title">Nouvelle enquête</h3></div><button type="button" class="icon-button" data-close="case-dialog">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow">DGSX · GESTION DE DOSSIER</p><h3 id="case-dialog-title">Nouvelle enquête</h3></div><button type="button" class="icon-button" data-close="case-dialog">×</button></div>
       <input id="case-id" type="hidden">
       <div class="form-grid">
         <label class="full">Nom de code du dossier<input id="case-title" maxlength="120" required placeholder="Ex. Opération MINUIT"></label>
@@ -134,7 +136,7 @@
 
   <dialog id="detail-dialog" class="modal modal-wide">
     <div class="modal-card">
-      <div class="modal-heading"><div><p class="eyebrow" id="detail-reference">DOSSIER DGSE</p><h3 id="detail-title">Détails de l'enquête</h3></div><button type="button" class="icon-button" data-close="detail-dialog">×</button></div>
+      <div class="modal-heading"><div><p class="eyebrow" id="detail-reference">DOSSIER DGSX</p><h3 id="detail-title">Détails de l'enquête</h3></div><button type="button" class="icon-button" data-close="detail-dialog">×</button></div>
       <p id="detail-description" class="muted detail-description"></p>
       <div id="detail-badges" class="badge-row"></div>
       <div class="progress-block"><div class="progress-label"><span>Progression des tâches</span><strong id="detail-progress">0%</strong></div><div class="progress-track"><span id="detail-progress-bar"></span></div></div>
@@ -142,7 +144,7 @@
         <section class="detail-section"><div class="section-title"><h4>Objectifs de mission</h4></div><form id="task-form" class="inline-form"><input id="task-title" maxlength="150" placeholder="Ajouter une tâche…" required><button class="btn btn-primary" type="submit">＋</button></form><div id="task-list" class="task-list"></div></section>
         <section class="detail-section"><div class="section-title"><h4>Journal du dossier</h4></div><form id="note-form" class="note-form"><textarea id="note-content" rows="3" placeholder="Ajouter une note de suivi…" required></textarea><button class="btn btn-secondary" type="submit">Ajouter une note</button></form><div id="note-list" class="note-list"></div></section>
       </div>
-      <div class="attachment-section"><div class="section-title"><h4>Pièces à conviction</h4><small class="muted">Fichiers gouvernementaux </small></div><form id="attachment-form" class="inline-form"><input id="attachment-file" type="file" required><button class="btn btn-secondary" type="submit">Téléverser</button></form><div id="attachment-list" class="attachment-list"></div></div>
+      <div class="attachment-section"><div class="section-title"><h4>Pièces à conviction</h4><small class="muted">Fichiers de test uniquement</small></div><form id="attachment-form" class="inline-form"><input id="attachment-file" type="file" required><button class="btn btn-secondary" type="submit">Téléverser</button></form><div id="attachment-list" class="attachment-list"></div></div>
       <div class="modal-actions"><button id="edit-current-case" class="btn btn-ghost" type="button">Modifier le dossier</button><button id="archive-current-case" class="btn btn-ghost" type="button">Archiver</button><button id="delete-current-case" class="btn btn-danger" type="button">Supprimer</button></div>
       <p id="detail-error" class="error-text"></p>
     </div>
