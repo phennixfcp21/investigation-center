@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141c">
+  <title>DGSE Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark"><img src="marianne.webp" alt="Marianne" style="width:100%;height:100%;object-fit:contain;"></div>
+      <p class="eyebrow">ESPACE DE TRAVAIL COLLABORATIF DE LA DGSE</p>
+      <h1>DGSE<span>Center</span></h1>
+      <p class="muted auth-intro">Connecte-toi pour accéder à ton espace de gestion. Protocoles et Identifiants gouvernementaux uniquement.</p>
+
+      <form id="login-form" class="form-stack">
+        <label>Adresse e-mail/Identification Gouvernementale
+          <input id="email" type="email" autocomplete="username" placeholder="nom@exemple.fr/nom.p.ID.gouv.d" required>
+        </label>
+        <label>Mot de passe
+          <input id="password" type="password" autocomplete="current-password" placeholder="Ton mot de passe" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Se connecter <span>→</span></button>
+      </form>
+      <div class="auth-separator"><span>OU</span></div>
+      <button id="discord-login" class="btn btn-discord" type="button">
+        <span class="discord-symbol">◈</span> Continuer avec Discord Gouv
+      </button>
+      <p class="auth-footnote">Les comptes sont créés par l'officier de garde. L'accès à cet outil est strictement réservé au membres de la Direction générale de la Sécurité extérieure (DGSE). Si vous êtes parvenu sur cette page par erreur, merci de quitter le site immédiatement.</p>
+      <p id="auth-error" class="error-text" aria-live="polite"></p>
+    </section>
+    <p class="auth-legal">DGSE Center · Espace Gouvernemental Surveillé</p>
+  </main>
+
+  <div id="app-screen" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Accueil">
+        <span class="brand-mark small"><img src="marianne.webp" alt="Marianne" style="width:100%;height:100%;object-fit:contain;"></span>
+        <span>DGSE<span>Center</span></span>
+      </a>
+      <div class="workspace-label">ESPACE DE TRAVAIL</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Tableau de bord</button>
+        <button class="nav-item" data-view="investigations"><span class="nav-icon">▤</span> Enquêtes <span id="nav-case-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="status-dot"></span><span>Session sécurisée<br><small>Compte connecté</small></span></div>
+        <button id="logout" class="nav-item logout"><span class="nav-icon">↪</span> Déconnexion</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="page-eyebrow">VUE D'ENSEMBLE</p>
+          <h2 id="page-title">Tableau de bord</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip"><span class="avatar" id="user-avatar">U</span><span id="user-email">Utilisateur</span></div>
+          <button id="new-case-top" class="btn btn-primary"><span>＋</span> Nouvelle enquête</button>
+        </div>
+      </header>
+
+      <section id="dashboard-view" class="page-view">
+        <div class="welcome-row">
+          <div><h3>Vue générale</h3><p class="muted">Un aperçu de l'activité de ton espace de travail.</p></div>
+          <button id="refresh-dashboard" class="btn btn-ghost">↻ Actualiser</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total des enquêtes</span><span class="stat-icon">▤</span></div><strong id="stat-total">—</strong><small>Tous les dossiers</small></article>
+          <article class="stat-card"><div class="stat-top"><span>En cours</span><span class="stat-icon blue">◷</span></div><strong id="stat-active">—</strong><small>Actuellement actives</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Terminées</span><span class="stat-icon green">✓</span></div><strong id="stat-completed">—</strong><small>Travail clôturé</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Priorité urgente</span><span class="stat-icon red">!</span></div><strong id="stat-urgent">—</strong><small>À traiter en premier</small></article>
+        </div>
+        <div class="content-panel">
+          <div class="panel-heading"><div><h3>Enquêtes récentes</h3><p class="muted">Les derniers dossiers ajoutés ou modifiés.</p></div><button class="text-button" data-go="investigations">Voir toutes les enquêtes →</button></div>
+          <div id="recent-list" class="case-list"><div class="empty-state">Chargement des dossiers…</div></div>
+        </div>
+      </section>
+
+      <section id="investigations-view" class="page-view hidden">
+        <div class="welcome-row">
+          <div><h3>Toutes les enquêtes</h3><p class="muted">Retrouve et organise les dossiers accessibles à ton compte.</p></div>
+          <button id="new-case-list" class="btn btn-primary">＋ Nouvelle enquête</button>
+        </div>
+        <div class="toolbar">
+          <div class="search-wrap"><span>⌕</span><input id="search-cases" type="search" placeholder="Rechercher un dossier…"></div>
+          <select id="filter-status" aria-label="Filtrer par statut">
+            <option value="">Tous les statuts</option><option value="pending">En attente</option><option value="active">En cours</option><option value="paused">En pause</option><option value="completed">Terminée</option><option value="archived">Archivée</option>
+          </select>
+          <select id="filter-priority" aria-label="Filtrer par priorité">
+            <option value="">Toutes les priorités</option><option value="urgent">Urgente</option><option value="high">Haute</option><option value="normal">Normale</option><option value="low">Basse</option>
+          </select>
+        </div>
+        <div id="all-cases" class="case-grid"><div class="empty-state">Chargement des dossiers…</div></div>
+      </section>
+    </section>
+  </div>
+
+  <dialog id="case-dialog" class="modal">
+    <form id="case-form" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">GESTION DE DOSSIER</p><h3 id="case-dialog-title">Nouvelle enquête</h3></div><button type="button" class="icon-button" data-close="case-dialog">×</button></div>
+      <input id="case-id" type="hidden">
+      <div class="form-grid">
+        <label class="full">Nom du dossier<input id="case-title" maxlength="120" required placeholder="Ex. Dossier Alpha"></label>
+        <label class="full">Description<textarea id="case-description" rows="3" placeholder="Résumé général du dossier…"></textarea></label>
+        <label>Dangerosité<select id="case-danger"><option value="low">Faible</option><option value="medium">Modérée</option><option value="high">Élevée</option><option value="critical">Critique</option></select></label>
+        <label>Importance<select id="case-importance"><option value="low">Faible</option><option value="normal" selected>Normale</option><option value="high">Élevée</option><option value="critical">Critique</option></select></label>
+        <label>Priorité<select id="case-priority"><option value="low">Basse</option><option value="normal" selected>Normale</option><option value="high">Haute</option><option value="urgent">Urgente</option></select></label>
+        <label>Statut<select id="case-status"><option value="pending">En attente</option><option value="active">En cours</option><option value="paused">En pause</option><option value="completed">Terminée</option><option value="archived">Archivée</option></select></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="case-dialog">Annuler</button><button type="submit" class="btn btn-primary">Enregistrer le dossier</button></div>
+      <p id="case-error" class="error-text"></p>
+    </form>
+  </dialog>
+
+  <dialog id="detail-dialog" class="modal modal-wide">
+    <div class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow" id="detail-reference">DOSSIER</p><h3 id="detail-title">Détails de l'enquête</h3></div><button type="button" class="icon-button" data-close="detail-dialog">×</button></div>
+      <p id="detail-description" class="muted detail-description"></p>
+      <div id="detail-badges" class="badge-row"></div>
+      <div class="progress-block"><div class="progress-label"><span>Progression des tâches</span><strong id="detail-progress">0%</strong></div><div class="progress-track"><span id="detail-progress-bar"></span></div></div>
+      <div class="detail-columns">
+        <section class="detail-section"><div class="section-title"><h4>Liste des tâches</h4></div><form id="task-form" class="inline-form"><input id="task-title" maxlength="150" placeholder="Ajouter une tâche…" required><button class="btn btn-primary" type="submit">＋</button></form><div id="task-list" class="task-list"></div></section>
+        <section class="detail-section"><div class="section-title"><h4>Journal du dossier</h4></div><form id="note-form" class="note-form"><textarea id="note-content" rows="3" placeholder="Ajouter une note de suivi…" required></textarea><button class="btn btn-secondary" type="submit">Ajouter une note</button></form><div id="note-list" class="note-list"></div></section>
+      </div>
+      <div class="attachment-section"><div class="section-title"><h4>Pièces jointes</h4><small class="muted">Fichiers de test uniquement</small></div><form id="attachment-form" class="inline-form"><input id="attachment-file" type="file" required><button class="btn btn-secondary" type="submit">Téléverser</button></form><div id="attachment-list" class="attachment-list"></div></div>
+      <div class="modal-actions"><button id="edit-current-case" class="btn btn-ghost" type="button">Modifier le dossier</button><button id="archive-current-case" class="btn btn-ghost" type="button">Archiver</button><button id="delete-current-case" class="btn btn-danger" type="button">Supprimer</button></div>
+      <p id="detail-error" class="error-text"></p>
+    </div>
+  </dialog>
+</body>
+</html>
