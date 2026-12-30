@@ -1,0 +1,17 @@
+.classif { position: fixed; inset: 0 0 auto; z-index: 15; padding: 5px; background: #8b0000; color: #fff; font: 700 11px monospace; letter-spacing: 3px; text-align: center; pointer-events: none; }
+#auth-screen { justify-content: safe center; gap: 18px; padding: 56px 16px 24px; background: radial-gradient(circle at 50% 0%, #1d2f6b, #050816 70%); }
+#auth-screen .gx-card { width: min(100%, 440px); padding: 34px; background: #fff; color: #161b33; border-top: 5px solid #b8973e; border-radius: 8px; box-shadow: 0 30px 80px #0009; color-scheme: light; }
+#auth-screen .gx-logo { display: block; width: 140px; height: 140px; margin: 0 auto 14px; }
+#auth-screen h1 { margin: 0; text-align: center; font-size: 36px; letter-spacing: 7px; color: #0b1747; }
+#auth-screen .gx-sub { margin: 4px 0 24px; text-align: center; font-size: 13px; color: #5b6078; }
+#auth-screen label { margin-top: 14px; color: #161b33; font-size: 13px; }
+#auth-screen input { padding: 13px; background: #f1f3f8; color: #161b33; border: 1px solid #c5c9d8; border-radius: 5px; font-size: 16px; }
+#auth-screen input:focus { border-color: #1d3fae; }
+#auth-screen .gx-btn { display: block; width: 100%; margin-top: 20px; padding: 14px; background: #0b1747; color: #fff; border: 1px solid #0b1747; border-radius: 5px; font-weight: 700; }
+#auth-screen .gx-btn:hover { background: #1d3190; }
+#auth-screen .gx-alt { margin-top: 10px; background: #fff; color: #0b1747; }
+#auth-screen .gx-alt:hover { background: #eef0f8; }
+#auth-screen .gx-warn { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #dde0ea; text-align: center; font-size: 11px; color: #5b6078; }
+#auth-screen .gx-legal { max-width: 440px; margin: 0; text-align: center; font-size: 11px; color: #aab2d5; }
+.brand .brand-mark.small { width: 46px; height: 46px; flex-shrink: 0; }
+.app-shell { padding-top: 24px; }
